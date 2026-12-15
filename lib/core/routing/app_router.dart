@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,6 +26,7 @@ import '../../features/verification/presentation/unified_verification_screen.dar
 import '../../features/coverage_gap/presentation/admin_analytics_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/verification/presentation/integration_status_screen.dart';
+import '../../features/public/presentation/landing_screen.dart';
 
 class RouterNotifier extends ChangeNotifier {
   final Ref _ref;
@@ -44,7 +46,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final notifier = ref.watch(routerNotifierProvider);
 
   return GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: kIsWeb ? AppRoutes.website : AppRoutes.splash,
     refreshListenable: notifier,
     redirect: (context, state) {
       final user = ref.read(currentUserProvider);
@@ -56,10 +58,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isSplash = location == AppRoutes.splash;
       final isLogin = location == AppRoutes.login;
       final isOtp = location == AppRoutes.otp;
+      final isWebsite = location == AppRoutes.website;
 
       // 1. Unauthenticated users are sent to /login for any route except splash, login, and otp
       if (!isLoggedIn) {
-        if (isSplash || isLogin || isOtp) {
+        if (isSplash || isLogin || isOtp || isWebsite) {
           return null;
         }
         return AppRoutes.login;
@@ -81,6 +84,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(
+        path: AppRoutes.website,
+        builder: (context, state) => const LandingScreen(),
+      ),
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) => const SplashScreen(),

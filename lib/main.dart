@@ -7,10 +7,12 @@ import 'app.dart';
 import 'core/config/app_config.dart';
 import 'core/constants/firebase_options.dart';
 import 'core/errors/error_mapper.dart';
+import 'core/database/local_database.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
+  await LocalDatabase.instance.initialize();
 
   if (AppConfig.isLive) {
     try {
