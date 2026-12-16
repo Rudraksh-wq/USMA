@@ -5,7 +5,6 @@ class MoTAEligibilityEngine {
   static const double prePostMatricIncomeCeiling = 250000.0;
   static const double higherEduResearchOverseasIncomeCeiling = 600000.0;
 
-  /// Main entry point: evaluates a student profile and existing awards across schemes
   static List<SchemeEligibilityEvaluation> evaluate(
     StudentEligibilityProfile profile,
     List<ExistingAward> existingAwards, {
